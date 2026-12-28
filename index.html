@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7ef">
+  <title>Sprout Market — Good food, made easy</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d2b21;
+      --muted: #758078;
+      --green: #245c3b;
+      --green-dark: #19482d;
+      --lime: #d7ed9b;
+      --cream: #f5f7ef;
+      --line: #e8ebe3;
+      --white: #fff;
+      --shadow: 0 16px 48px rgb(34 54 37 / 10%);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+
+    .topline {
+      background: var(--green-dark);
+      color: #f2f7e8;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 12px;
+      letter-spacing: .025em;
+    }
+    .topline strong { color: var(--lime); }
+    header { background: rgb(255 255 255 / 90%); border-bottom: 1px solid var(--line); }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      min-height: 76px;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; flex: 0 0 auto; }
+    .brand-mark {
+      width: 36px; height: 36px; display: grid; place-items: center;
+      border-radius: 12px; background: var(--green); color: white; font-size: 20px;
+    }
+    .brand-name { font-size: 20px; font-weight: 800; letter-spacing: -.06em; }
+    .brand-name span { color: var(--green); }
+    .location { display: flex; flex-direction: column; min-width: 133px; font-size: 12px; }
+    .location span { color: var(--muted); }
+    .location strong { font-size: 13px; font-weight: 700; }
+    .search {
+      position: relative; flex: 1; display: flex; align-items: center;
+      max-width: 500px; margin-left: auto;
+    }
+    .search svg { position: absolute; left: 15px; color: #728078; pointer-events: none; }
+    .search input {
+      width: 100%; height: 44px; border: 1px solid var(--line); border-radius: 12px;
+      padding: 0 16px 0 44px; outline: none; background: #f8f9f5; color: var(--ink);
+    }
+    .search input:focus { border-color: #9ab79e; box-shadow: 0 0 0 3px rgb(36 92 59 / 9%); }
+    .cart-button {
+      position: relative; display: flex; align-items: center; gap: 9px;
+      height: 44px; border: 0; border-radius: 12px; padding: 0 15px;
+      background: var(--green); color: white; font-weight: 700;
+    }
+    .cart-button:hover, .add-button:hover { background: var(--green-dark); }
+    .cart-count {
+      min-width: 19px; height: 19px; border-radius: 10px; padding: 0 5px;
+      display: grid; place-items: center; background: var(--lime); color: var(--green-dark);
+      font-size: 11px; font-weight: 800;
+    }
+
+    main { padding: 28px 0 68px; }
+    .hero {
+      position: relative; overflow: hidden; min-height: 310px; padding: 48px 54px;
+      display: flex; align-items: center; border-radius: 24px;
+      background: #e7efcf;
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 390px; height: 390px; right: 68px; top: -40px;
+      border-radius: 50%; background: #d3e4ad;
+    }
+    .hero-copy { position: relative; z-index: 1; max-width: 490px; }
+    .eyebrow {
+      margin: 0 0 12px; color: var(--green); font-size: 11px; font-weight: 800;
+      letter-spacing: .13em; text-transform: uppercase;
+    }
+    h1 { margin: 0; max-width: 470px; font-size: clamp(36px, 5vw, 56px); line-height: 1.03; letter-spacing: -.065em; }
+    .hero-copy > p:not(.eyebrow) { max-width: 390px; margin: 16px 0 22px; color: #5e6f5f; font-size: 15px; }
+    .primary-link {
+      display: inline-flex; align-items: center; gap: 9px; padding: 12px 17px;
+      border-radius: 10px; background: var(--green); color: white; font-size: 13px; font-weight: 700;
+    }
+    .primary-link:hover { background: var(--green-dark); }
+    .hero-art {
+      position: absolute; z-index: 1; right: 94px; bottom: 17px;
+      width: 310px; height: 260px; display: flex; align-items: center; justify-content: center;
+      font-size: 125px; filter: drop-shadow(0 20px 14px rgb(62 82 44 / 18%));
+      transform: rotate(-7deg);
+    }
+    .hero-art span { position: absolute; font-size: 61px; }
+    .hero-art span:nth-child(1) { top: 21px; right: 17px; transform: rotate(12deg); }
+    .hero-art span:nth-child(2) { bottom: 19px; left: 0; transform: rotate(-15deg); }
+    .hero-art span:nth-child(3) { top: 0; left: 29px; font-size: 45px; transform: rotate(20deg); }
+
+    .benefits {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 42px;
+    }
+    .benefit {
+      display: flex; align-items: center; gap: 12px; padding: 15px 17px;
+      border: 1px solid var(--line); border-radius: 14px; background: #fff;
+    }
+    .benefit-icon { font-size: 22px; }
+    .benefit strong { display: block; font-size: 12px; }
+    .benefit span:last-child { color: var(--muted); font-size: 11px; }
+
+    .section-heading {
+      display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 17px;
+    }
+    .section-heading h2 { margin: 0; font-size: 27px; letter-spacing: -.045em; }
+    .section-heading p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .categories { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 14px; scrollbar-width: thin; }
+    .category {
+      flex: 0 0 auto; border: 1px solid var(--line); border-radius: 99px;
+      padding: 8px 14px; background: white; color: #59645d; font-size: 12px; font-weight: 650;
+    }
+    .category:hover, .category.active { border-color: var(--green); background: var(--green); color: white; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+    .product {
+      position: relative; overflow: hidden; padding: 11px; border: 1px solid var(--line);
+      border-radius: 16px; background: white; transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .product:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgb(34 54 37 / 8%); }
+    .product-visual {
+      height: 155px; display: grid; place-items: center; position: relative;
+      border-radius: 11px; font-size: 75px;
+    }
+    .product-visual .emoji { filter: drop-shadow(0 10px 7px rgb(41 55 42 / 15%)); }
+    .badge {
+      position: absolute; top: 10px; left: 10px; border-radius: 20px; padding: 5px 8px;
+      background: white; color: var(--green); font-size: 9px; font-weight: 800;
+      letter-spacing: .04em; text-transform: uppercase;
+    }
+    .product-info { padding: 12px 3px 2px; }
+    .product-category { color: #819087; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .product-name { margin: 4px 0 1px; font-size: 14px; font-weight: 750; letter-spacing: -.015em; }
+    .product-size { color: var(--muted); font-size: 11px; }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 7px; margin-top: 13px; }
+    .price { font-size: 15px; font-weight: 800; }
+    .price del { margin-left: 4px; color: #98a099; font-size: 10px; font-weight: 500; }
+    .add-button {
+      width: 34px; height: 34px; border: 0; border-radius: 10px;
+      display: grid; place-items: center; background: var(--green); color: white;
+      font-size: 21px; line-height: 1;
+    }
+    .empty-results { grid-column: 1 / -1; padding: 42px 12px; text-align: center; color: var(--muted); }
+
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: 12px; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+    .footer-row strong { color: var(--green); }
+
+    .overlay {
+      position: fixed; z-index: 5; inset: 0; display: none; background: rgb(18 31 22 / 42%);
+    }
+    .overlay.open { display: block; }
+    .cart-panel {
+      position: absolute; top: 0; right: 0; width: min(430px, 100%); height: 100%;
+      display: flex; flex-direction: column; padding: 23px; background: white;
+      box-shadow: var(--shadow); animation: slide-in .2s ease-out;
+    }
+    @keyframes slide-in { from { transform: translateX(20px); opacity: .7; } to { transform: translateX(0); opacity: 1; } }
+    .cart-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 17px; border-bottom: 1px solid var(--line); }
+    .cart-head h2 { margin: 0; font-size: 21px; letter-spacing: -.04em; }
+    .close-cart { width: 34px; height: 34px; border: 0; border-radius: 10px; background: #f2f4ee; color: var(--ink); font-size: 21px; }
+    .cart-items { flex: 1; overflow: auto; }
+    .cart-empty { padding: 54px 12px; text-align: center; color: var(--muted); }
+    .cart-empty .basket { display: block; margin-bottom: 10px; font-size: 42px; }
+    .cart-line { display: grid; grid-template-columns: 58px 1fr auto; align-items: center; gap: 12px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .cart-thumb { width: 58px; height: 58px; display: grid; place-items: center; border-radius: 11px; font-size: 30px; }
+    .cart-product-name { font-size: 13px; font-weight: 750; }
+    .cart-product-price { color: var(--muted); font-size: 11px; }
+    .quantity { display: flex; align-items: center; gap: 9px; margin-top: 7px; }
+    .quantity button { width: 23px; height: 23px; border: 1px solid var(--line); border-radius: 7px; background: white; color: var(--green); font-weight: 700; }
+    .quantity span { min-width: 12px; text-align: center; font-size: 11px; font-weight: 700; }
+    .line-total { align-self: start; padding-top: 3px; font-size: 12px; font-weight: 750; }
+    .cart-summary { padding-top: 17px; border-top: 1px solid var(--line); }
+    .subtotal { display: flex; justify-content: space-between; margin-bottom: 13px; font-size: 14px; font-weight: 750; }
+    .checkout {
+      width: 100%; border: 0; border-radius: 11px; padding: 13px;
+      background: var(--green); color: white; font-weight: 750;
+    }
+    .checkout:disabled { background: #aab4aa; cursor: not-allowed; }
+    .delivery-note { margin: 10px 0 0; color: var(--muted); text-align: center; font-size: 10px; }
+    .toast {
+      position: fixed; z-index: 8; left: 50%; bottom: 24px; transform: translate(-50%, 12px);
+      padding: 11px 16px; border-radius: 10px; background: var(--green-dark); color: white;
+      box-shadow: var(--shadow); font-size: 12px; opacity: 0; pointer-events: none; transition: .2s ease;
+    }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    @media (max-width: 850px) {
+      .nav { gap: 17px; }
+      .location { display: none; }
+      .hero-art { right: 26px; opacity: .83; }
+      .hero::after { right: 0; }
+      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 30px, 500px); }
+      .topline { font-size: 10px; }
+      .nav { min-height: 65px; gap: 10px; flex-wrap: wrap; padding: 11px 0; }
+      .brand-mark { width: 32px; height: 32px; }
+      .brand-name { font-size: 18px; }
+      .search { order: 3; flex-basis: 100%; max-width: none; }
+      .cart-button { margin-left: auto; height: 38px; padding: 0 10px; font-size: 12px; }
+      main { padding-top: 17px; }
+      .hero { min-height: 340px; align-items: flex-start; padding: 29px 24px; }
+      .hero-copy { max-width: 100%; }
+      h1 { max-width: 340px; font-size: 39px; }
+      .hero-copy > p:not(.eyebrow) { max-width: 260px; font-size: 13px; }
+      .hero-art { right: -2px; bottom: -34px; width: 190px; height: 180px; font-size: 86px; opacity: .8; }
+      .hero-art span { font-size: 42px; }
+      .hero-art span:nth-child(3) { font-size: 32px; }
+      .hero::after { width: 260px; height: 260px; top: 100px; right: -70px; }
+      .benefits { grid-template-columns: 1fr; gap: 8px; margin: 14px 0 34px; }
+      .benefit { padding: 10px 13px; }
+      .section-heading h2 { font-size: 23px; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .product { padding: 8px; }
+      .product-visual { height: 125px; font-size: 61px; }
+      .product-name { font-size: 13px; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline">Fresh picks, delivered to your door. <strong>Free delivery on your first order over $35</strong></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="Sprout Market home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span class="brand-name">sprout<span>.</span></span>
+      </a>
+      <div class="location"><span>Delivering to</span><strong>📍 Your neighborhood</strong></div>
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="search-input" type="search" placeholder="Search fresh groceries..." aria-label="Search groceries">
+      </label>
+      <button class="cart-button" id="open-cart" type="button" aria-label="Open shopping cart">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.3" fill="currentColor"/><circle cx="18" cy="20" r="1.3" fill="currentColor"/></svg>
+        <span>Basket</span><span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">A little fresher, every day</p>
+        <h1 id="hero-title">Good food.<br>Good mood.</h1>
+        <p>Farm-fresh favorites and everyday essentials, brought right to your door.</p>
+        <a class="primary-link" href="#shop">Shop the market <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">🥬<span>🍊</span><span>🥑</span><span>🍃</span></div>
+    </section>
+
+    <section class="benefits" aria-label="Store benefits">
+      <div class="benefit"><span class="benefit-icon" aria-hidden="true">🚚</span><div><strong>Same-day delivery</strong><span>At a time that works for you</span></div></div>
+      <div class="benefit"><span class="benefit-icon" aria-hidden="true">🌱</span><div><strong>Picked with care</strong><span>Fresh from farms we trust</span></div></div>
+      <div class="benefit"><span class="benefit-icon" aria-hidden="true">💚</span><div><strong>Good food, fair prices</strong><span>Quality you can feel good about</span></div></div>
+    </section>
+
+    <section id="shop" aria-labelledby="shop-title">
+      <div class="section-heading">
+        <div><h2 id="shop-title">Fresh for you</h2><p>Everyday favorites, picked just right.</p></div>
+      </div>
+      <div class="categories" id="categories" aria-label="Filter products by category"></div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row"><span><strong>sprout.</strong> Good food, made easy.</span><span>Freshness you can count on · © <span id="year"></span> Sprout Market</span></div>
+  </footer>
+
+  <div class="overlay" id="cart-overlay" aria-hidden="true">
+    <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="cart-head"><h2 id="cart-title">Your basket</h2><button class="close-cart" id="close-cart" type="button" aria-label="Close basket">×</button></div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-summary">
+        <div class="subtotal"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+        <button class="checkout" id="checkout" type="button" disabled>Continue to checkout</button>
+        <p class="delivery-note">Delivery and taxes calculated at checkout.</p>
+      </div>
+    </aside>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const products = [
+      { id: 1, name: "Organic strawberries", category: "Produce", size: "1 lb · locally grown", price: 5.49, oldPrice: 6.49, emoji: "🍓", color: "#fff0ed", badge: "Farm fresh" },
+      { id: 2, name: "Ripe avocados", category: "Produce", size: "2 count · ready to eat", price: 3.99, emoji: "🥑", color: "#eef4df", badge: "Popular" },
+      { id: 3, name: "Baby spinach", category: "Produce", size: "5 oz · organic", price: 3.49, emoji: "🥬", color: "#edf5e6", badge: "Organic" },
+      { id: 4, name: "Sweet oranges", category: "Produce", size: "4 count · sunny & sweet", price: 4.29, emoji: "🍊", color: "#fff2df" },
+      { id: 5, name: "Country sourdough", category: "Bakery", size: "Fresh baked · 20 oz", price: 6.25, emoji: "🍞", color: "#f7eddf", badge: "Baked today" },
+      { id: 6, name: "Creamy oat milk", category: "Dairy & eggs", size: "32 fl oz · original", price: 4.19, emoji: "🥛", color: "#edf3eb" },
+      { id: 7, name: "Free-range eggs", category: "Dairy & eggs", size: "Dozen · large brown", price: 5.79, emoji: "🥚", color: "#f5f0e5" },
+      { id: 8, name: "Wildflower honey", category: "Pantry", size: "12 oz · raw & local", price: 8.49, emoji: "🍯", color: "#fff4d8" },
+      { id: 9, name: "Blueberry yogurt", category: "Dairy & eggs", size: "4 pack · whole milk", price: 5.25, emoji: "🫐", color: "#eff0fa" },
+      { id: 10, name: "Golden bananas", category: "Produce", size: "1 bunch · 5–7 count", price: 2.49, emoji: "🍌", color: "#fff7d9" },
+      { id: 11, name: "Penne rigate", category: "Pantry", size: "16 oz · bronze cut", price: 3.29, emoji: "🍝", color: "#f9eee2" },
+      { id: 12, name: "Sweet bell peppers", category: "Produce", size: "3 count · mixed colors", price: 4.99, emoji: "🫑", color: "#f0f3e5" }
+    ];
+
+    const categories = ["All groceries", ...new Set(products.map(product => product.category))];
+    const cart = new Map();
+    let activeCategory = "All groceries";
+    let searchTerm = "";
+    let toastTimer;
+
+    const grid = document.getElementById("product-grid");
+    const categoriesElement = document.getElementById("categories");
+    const cartOverlay = document.getElementById("cart-overlay");
+
+    function renderCategories() {
+      categoriesElement.innerHTML = categories.map(category =>
+        `<button class="category${category === activeCategory ? " active" : ""}" type="button" aria-pressed="${category === activeCategory}" data-category="${category}">${category}</button>`
+      ).join("");
+    }
+
+    function renderProducts() {
+      const visible = products.filter(product => {
+        const matchesCategory = activeCategory === "All groceries" || product.category === activeCategory;
+        const matchesSearch = `${product.name} ${product.category} ${product.size}`.toLowerCase().includes(searchTerm);
+        return matchesCategory && matchesSearch;
+      });
+
+      if (!visible.length) {
+        grid.innerHTML = '<div class="empty-results">No groceries match that search. Try another item.</div>';
+        return;
+      }
+
+      grid.innerHTML = visible.map(product => `
+        <article class="product">
+          <div class="product-visual" style="background:${product.color}">
+            ${product.badge ? `<span class="badge">${product.badge}</span>` : ""}
+            <span class="emoji" aria-hidden="true">${product.emoji}</span>
+          </div>
+          <div class="product-info">
+            <div class="product-category">${product.category}</div>
+            <div class="product-name">${product.name}</div>
+            <div class="product-size">${product.size}</div>
+            <div class="product-bottom">
+              <span class="price">$${product.price.toFixed(2)}${product.oldPrice ? `<del>$${product.oldPrice.toFixed(2)}</del>` : ""}</span>
+              <button class="add-button" type="button" data-add="${product.id}" aria-label="Add ${product.name} to basket">+</button>
+            </div>
+          </div>
+        </article>`).join("");
+    }
+
+    function renderCart() {
+      const entries = [...cart.entries()];
+      const count = entries.reduce((sum, [, quantity]) => sum + quantity, 0);
+      const subtotal = entries.reduce((sum, [id, quantity]) => sum + products.find(product => product.id === id).price * quantity, 0);
+      document.getElementById("cart-count").textContent = count;
+      document.getElementById("subtotal").textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById("checkout").disabled = count === 0;
+
+      const cartItems = document.getElementById("cart-items");
+      if (!entries.length) {
+        cartItems.innerHTML = '<div class="cart-empty"><span class="basket" aria-hidden="true">🧺</span>Your basket is looking fresh and empty.<br>Add something delicious to get started.</div>';
+        return;
+      }
+
+      cartItems.innerHTML = entries.map(([id, quantity]) => {
+        const product = products.find(item => item.id === id);
+        return `<div class="cart-line">
+          <div class="cart-thumb" style="background:${product.color}" aria-hidden="true">${product.emoji}</div>
+          <div>
+            <div class="cart-product-name">${product.name}</div>
+            <div class="cart-product-price">$${product.price.toFixed(2)} each</div>
+            <div class="quantity">
+              <button type="button" data-change="${id}" data-delta="-1" aria-label="Remove one ${product.name}">−</button>
+              <span>${quantity}</span>
+              <button type="button" data-change="${id}" data-delta="1" aria-label="Add one ${product.name}">+</button>
+            </div>
+          </div>
+          <div class="line-total">$${(product.price * quantity).toFixed(2)}</div>
+        </div>`;
+      }).join("");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function openCart() {
+      cartOverlay.classList.add("open");
+      cartOverlay.setAttribute("aria-hidden", "false");
+      document.getElementById("close-cart").focus();
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCart() {
+      cartOverlay.classList.remove("open");
+      cartOverlay.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      document.getElementById("open-cart").focus();
+    }
+
+    categoriesElement.addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      renderCategories();
+      renderProducts();
+    });
+
+    grid.addEventListener("click", event => {
+      const button = event.target.closest("[data-add]");
+      if (!button) return;
+      const id = Number(button.dataset.add);
+      cart.set(id, (cart.get(id) || 0) + 1);
+      renderCart();
+      showToast(`${products.find(product => product.id === id).name} added to your basket`);
+    });
+
+    document.getElementById("cart-items").addEventListener("click", event => {
+      const button = event.target.closest("[data-change]");
+      if (!button) return;
+      const id = Number(button.dataset.change);
+      const quantity = (cart.get(id) || 0) + Number(button.dataset.delta);
+      if (quantity > 0) cart.set(id, quantity);
+      else cart.delete(id);
+      renderCart();
+    });
+
+    document.getElementById("search-input").addEventListener("input", event => {
+      searchTerm = event.target.value.trim().toLowerCase();
+      renderProducts();
+    });
+    document.getElementById("open-cart").addEventListener("click", openCart);
+    document.getElementById("close-cart").addEventListener("click", closeCart);
+    cartOverlay.addEventListener("click", event => {
+      if (event.target === cartOverlay) closeCart();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && cartOverlay.classList.contains("open")) closeCart();
+    });
+    document.getElementById("checkout").addEventListener("click", () => {
+      if (cart.size) showToast("Checkout demo — connect a payment service to take orders.");
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderCategories();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
