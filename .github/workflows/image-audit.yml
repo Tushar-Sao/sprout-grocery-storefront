@@ -30,15 +30,15 @@ jobs:
         run: |
           node <<'NODE'
           (async () => {
-            for (const query of ["red lentils", "toor dal", "mung beans", "chickpeas", "turmeric powder", "cumin seeds", "red chili powder", "honey jar", "potato chips", "mustard oil", "sunflower oil", "peanut oil"]) {
+            for (const query of ["chickpeas", "toor dal", "mung beans", "turmeric powder", "cumin seeds", "chilli powder", "potato chips", "peanut oil", "honey jar"]) {
               const params = new URLSearchParams({
                 action: "query",
                 generator: "search",
-                gsrsearch: `filetype:bitmap ${query}`,
+                gsrsearch: query,
                 gsrnamespace: "6",
-                gsrlimit: "5",
+                gsrlimit: "3",
                 prop: "imageinfo",
-                iiprop: "url",
+                iiprop: "url|extmetadata",
                 iiurlwidth: "700",
                 format: "json"
               });
@@ -49,11 +49,14 @@ jobs:
               if (!response.ok) continue;
               const data = await response.json();
               for (const page of Object.values(data.query?.pages || {})) {
-                const image = page.imageinfo?.[0]?.thumburl || page.imageinfo?.[0]?.url;
+                const info = page.imageinfo?.[0];
+                const image = info?.thumburl || info?.url;
                 if (!image) continue;
                 const check = await fetch(image, { method: "HEAD" });
-                console.log(`${query} | ${check.status} | ${page.title} | ${image}`);
+                const metadata = info.extmetadata || {};
+                console.log(`${query} | ${check.status} | ${page.title} | ${image} | ${metadata.Artist?.value || "unknown author"} | ${metadata.LicenseShortName?.value || "unknown license"} | ${metadata.LicenseUrl?.value || ""}`);
               }
+              await new Promise(resolve => setTimeout(resolve, 1200));
             }
           })().catch(error => { console.error(error); process.exitCode = 1; });
           NODE
