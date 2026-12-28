@@ -130,6 +130,28 @@
     .offer-banner strong { display: block; font-size: 14px; }
     .offer-banner p { margin: 2px 0 0; color: #647261; font-size: 12px; }
 
+    .sales-section { margin: 0 0 44px; padding: 23px; border: 1px solid var(--line); border-radius: 18px; background: white; }
+    .sales-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .sales-heading h2 { margin: 0; font-size: 23px; letter-spacing: -.045em; }
+    .sales-heading p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .sample-tag { flex: 0 0 auto; padding: 6px 9px; border-radius: 20px; background: #fff3d9; color: #7a5716; font-size: 10px; font-weight: 800; }
+    .sales-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin: 20px 0; }
+    .sales-stat { padding: 12px 14px; border-radius: 12px; background: #f7f9f4; }
+    .sales-stat span { display: block; color: var(--muted); font-size: 10px; }
+    .sales-stat strong { display: block; margin-top: 3px; font-size: 18px; letter-spacing: -.03em; }
+    .sales-chart {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px;
+      align-items: end; min-height: 225px; padding: 14px 8px 0;
+      border-bottom: 1px solid var(--line);
+      background: repeating-linear-gradient(to bottom, transparent 0, transparent 51px, #edf0e9 52px);
+    }
+    .sales-month { display: flex; min-width: 0; height: 208px; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; }
+    .sales-value { color: #657369; font-size: 10px; font-weight: 700; white-space: nowrap; }
+    .sales-bar-track { width: min(100%, 48px); height: 166px; display: flex; align-items: flex-end; }
+    .sales-bar { width: 100%; height: var(--bar-height); min-height: 8px; border-radius: 8px 8px 2px 2px; background: #b7cf9f; transition: height .25s ease; }
+    .sales-month.latest .sales-bar { background: var(--green); }
+    .sales-month-label { padding-bottom: 8px; color: #647067; font-size: 10px; font-weight: 700; }
+
     .section-heading {
       display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 17px;
     }
@@ -250,6 +272,19 @@
       .hero::after { width: 260px; height: 260px; top: 100px; right: -70px; }
       .benefits { grid-template-columns: 1fr; gap: 8px; margin: 14px 0 34px; }
       .benefit { padding: 10px 13px; }
+      .sales-section { margin-bottom: 34px; padding: 16px 12px; }
+      .sales-heading h2 { font-size: 20px; }
+      .sales-heading p { max-width: 240px; font-size: 11px; }
+      .sample-tag { padding: 5px 7px; font-size: 9px; }
+      .sales-summary { gap: 7px; margin: 15px 0; }
+      .sales-stat { padding: 10px 8px; }
+      .sales-stat span { font-size: 9px; }
+      .sales-stat strong { font-size: 14px; }
+      .sales-chart { gap: 5px; min-height: 190px; padding: 12px 2px 0; }
+      .sales-month { height: 176px; gap: 5px; }
+      .sales-value { font-size: 8px; }
+      .sales-bar-track { height: 138px; }
+      .sales-month-label { font-size: 9px; }
       .section-heading h2 { font-size: 23px; }
       .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .product { padding: 8px; }
@@ -303,6 +338,15 @@
       <span class="offer-symbol" aria-hidden="true">₹</span>
       <div><strong>Shop for ₹199, get one item worth ₹50 or more free</strong><p>Add qualifying products to your basket. The lowest-priced eligible item is automatically free once your discounted subtotal reaches ₹199.</p></div>
     </aside>
+
+    <section class="sales-section" aria-labelledby="sales-title">
+      <div class="sales-heading">
+        <div><h2 id="sales-title">Monthly sales comparison</h2><p>See how monthly store sales compare over the last six months.</p></div>
+        <span class="sample-tag">SAMPLE DATA</span>
+      </div>
+      <div class="sales-summary" id="sales-summary" aria-live="polite"></div>
+      <div class="sales-chart" id="sales-chart" role="img" aria-label="Sample monthly sales bar chart"></div>
+    </section>
 
     <section id="shop" aria-labelledby="shop-title">
       <div class="section-heading">
@@ -391,6 +435,14 @@
     const formatPrice = amount => currency.format(amount);
     const offerThreshold = 199;
     const freeItemMinimum = 50;
+    const monthlySales = [
+      { month: "Jul", year: "2026", amount: 124000 },
+      { month: "Aug", year: "2026", amount: 147000 },
+      { month: "Sep", year: "2026", amount: 138000 },
+      { month: "Oct", year: "2026", amount: 172000 },
+      { month: "Nov", year: "2026", amount: 195000 },
+      { month: "Dec", year: "2026", amount: 224000 }
+    ];
 
     const categories = ["All groceries", ...new Set(products.map(product => product.category))];
     const cart = new Map();
@@ -437,6 +489,28 @@
             </div>
           </div>
         </article>`).join("");
+    }
+
+    function renderSalesChart() {
+        const latest = monthlySales[monthlySales.length - 1];
+        const previous = monthlySales[monthlySales.length - 2];
+        const peak = monthlySales.reduce((highest, month) => month.amount > highest.amount ? month : highest);
+        const change = ((latest.amount - previous.amount) / previous.amount) * 100;
+        document.getElementById("sales-summary").innerHTML = `
+          <div class="sales-stat"><span>Latest month · ${latest.month} ${latest.year}</span><strong>${formatPrice(latest.amount)}</strong></div>
+          <div class="sales-stat"><span>Change from previous month</span><strong>+${change.toFixed(1)}%</strong></div>
+          <div class="sales-stat"><span>Highest sample month · ${peak.month}</span><strong>${formatPrice(peak.amount)}</strong></div>`;
+
+        const maxAmount = Math.max(...monthlySales.map(month => month.amount));
+        document.getElementById("sales-chart").innerHTML = monthlySales.map((month, index) => {
+          const height = Math.round((month.amount / maxAmount) * 100);
+          const isLatest = index === monthlySales.length - 1;
+          return `<div class="sales-month${isLatest ? " latest" : ""}" title="${month.month} ${month.year}: ${formatPrice(month.amount)}">
+            <span class="sales-value">${formatPrice(month.amount)}</span>
+            <div class="sales-bar-track"><div class="sales-bar" style="--bar-height:${height}%" aria-hidden="true"></div></div>
+            <span class="sales-month-label">${month.month} '${month.year.slice(-2)}</span>
+          </div>`;
+        }).join("");
     }
 
     function renderCart() {
@@ -568,6 +642,7 @@
     document.getElementById("year").textContent = new Date().getFullYear();
     renderCategories();
     renderProducts();
+    renderSalesChart();
     renderCart();
   </script>
 </body>
