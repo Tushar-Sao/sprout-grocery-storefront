@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7ef">
-  <title>Sprout Market — Good food, made easy</title>
+  <title>SAO Grocery — Good food, made easy</title>
   <style>
     :root {
       color-scheme: light;
@@ -103,14 +103,11 @@
     .primary-link:hover { background: var(--green-dark); }
     .hero-art {
       position: absolute; z-index: 1; right: 94px; bottom: 17px;
-      width: 310px; height: 260px; display: flex; align-items: center; justify-content: center;
-      font-size: 125px; filter: drop-shadow(0 20px 14px rgb(62 82 44 / 18%));
-      transform: rotate(-7deg);
+      width: 310px; height: 260px; overflow: hidden; border: 8px solid rgb(255 255 255 / 62%);
+      border-radius: 48% 52% 38% 62% / 49% 42% 58% 51%;
+      box-shadow: 0 20px 36px rgb(62 82 44 / 18%); transform: rotate(-5deg);
     }
-    .hero-art span { position: absolute; font-size: 61px; }
-    .hero-art span:nth-child(1) { top: 21px; right: 17px; transform: rotate(12deg); }
-    .hero-art span:nth-child(2) { bottom: 19px; left: 0; transform: rotate(-15deg); }
-    .hero-art span:nth-child(3) { top: 0; left: 29px; font-size: 45px; transform: rotate(20deg); }
+    .hero-art img { width: 100%; height: 100%; object-fit: cover; }
 
     .benefits {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 42px;
@@ -122,6 +119,16 @@
     .benefit-icon { font-size: 22px; }
     .benefit strong { display: block; font-size: 12px; }
     .benefit span:last-child { color: var(--muted); font-size: 11px; }
+    .offer-banner {
+      display: flex; align-items: center; gap: 14px; margin: -22px 0 39px; padding: 17px 20px;
+      border: 1px solid #dfe9c5; border-radius: 15px; background: #f0f5e3;
+    }
+    .offer-symbol {
+      width: 40px; height: 40px; flex: 0 0 auto; display: grid; place-items: center;
+      border-radius: 12px; background: var(--green); color: white; font-size: 20px; font-weight: 800;
+    }
+    .offer-banner strong { display: block; font-size: 14px; }
+    .offer-banner p { margin: 2px 0 0; color: #647261; font-size: 12px; }
 
     .section-heading {
       display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 17px;
@@ -141,14 +148,17 @@
     }
     .product:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgb(34 54 37 / 8%); }
     .product-visual {
-      height: 155px; display: grid; place-items: center; position: relative;
-      border-radius: 11px; font-size: 75px;
+      height: 155px; position: relative; overflow: hidden; border-radius: 11px; background: #eef2e8;
     }
-    .product-visual .emoji { filter: drop-shadow(0 10px 7px rgb(41 55 42 / 15%)); }
+    .product-photo { width: 100%; height: 100%; display: block; object-fit: cover; }
     .badge {
       position: absolute; top: 10px; left: 10px; border-radius: 20px; padding: 5px 8px;
       background: white; color: var(--green); font-size: 9px; font-weight: 800;
       letter-spacing: .04em; text-transform: uppercase;
+    }
+    .discount-badge {
+      position: absolute; top: 10px; right: 10px; border-radius: 20px; padding: 5px 8px;
+      background: #b84331; color: white; font-size: 10px; font-weight: 800;
     }
     .product-info { padding: 12px 3px 2px; }
     .product-category { color: #819087; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
@@ -156,7 +166,8 @@
     .product-size { color: var(--muted); font-size: 11px; }
     .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 7px; margin-top: 13px; }
     .price { font-size: 15px; font-weight: 800; }
-    .price del { margin-left: 4px; color: #98a099; font-size: 10px; font-weight: 500; }
+    .price del { display: block; color: #98a099; font-size: 10px; font-weight: 500; }
+    .discount-label { display: block; color: #b84331; font-size: 9px; font-weight: 700; }
     .add-button {
       width: 34px; height: 34px; border: 0; border-radius: 10px;
       display: grid; place-items: center; background: var(--green); color: white;
@@ -185,7 +196,8 @@
     .cart-empty { padding: 54px 12px; text-align: center; color: var(--muted); }
     .cart-empty .basket { display: block; margin-bottom: 10px; font-size: 42px; }
     .cart-line { display: grid; grid-template-columns: 58px 1fr auto; align-items: center; gap: 12px; padding: 15px 0; border-bottom: 1px solid var(--line); }
-    .cart-thumb { width: 58px; height: 58px; display: grid; place-items: center; border-radius: 11px; font-size: 30px; }
+    .cart-thumb { width: 58px; height: 58px; overflow: hidden; border-radius: 11px; background: #eef2e8; }
+    .cart-thumb img { width: 100%; height: 100%; display: block; object-fit: cover; }
     .cart-product-name { font-size: 13px; font-weight: 750; }
     .cart-product-price { color: var(--muted); font-size: 11px; }
     .quantity { display: flex; align-items: center; gap: 9px; margin-top: 7px; }
@@ -194,6 +206,9 @@
     .line-total { align-self: start; padding-top: 3px; font-size: 12px; font-weight: 750; }
     .cart-summary { padding-top: 17px; border-top: 1px solid var(--line); }
     .subtotal { display: flex; justify-content: space-between; margin-bottom: 13px; font-size: 14px; font-weight: 750; }
+    .cart-offer { margin: 10px 0 14px; padding: 10px 12px; border-radius: 10px; background: #f0f5e3; color: #52624e; font-size: 11px; }
+    .cart-offer strong { color: var(--green-dark); }
+    .free-gift { display: flex; justify-content: space-between; gap: 10px; margin: -4px 0 12px; color: var(--green); font-size: 12px; font-weight: 700; }
     .checkout {
       width: 100%; border: 0; border-radius: 11px; padding: 13px;
       background: var(--green); color: white; font-weight: 750;
@@ -210,7 +225,7 @@
     @media (max-width: 850px) {
       .nav { gap: 17px; }
       .location { display: none; }
-      .hero-art { right: 26px; opacity: .83; }
+      .hero-art { right: 26px; opacity: .96; }
       .hero::after { right: 0; }
       .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
@@ -227,9 +242,7 @@
       .hero-copy { max-width: 100%; }
       h1 { max-width: 340px; font-size: 39px; }
       .hero-copy > p:not(.eyebrow) { max-width: 260px; font-size: 13px; }
-      .hero-art { right: -2px; bottom: -34px; width: 190px; height: 180px; font-size: 86px; opacity: .8; }
-      .hero-art span { font-size: 42px; }
-      .hero-art span:nth-child(3) { font-size: 32px; }
+      .hero-art { right: -2px; bottom: -34px; width: 190px; height: 180px; opacity: .96; }
       .hero::after { width: 260px; height: 260px; top: 100px; right: -70px; }
       .benefits { grid-template-columns: 1fr; gap: 8px; margin: 14px 0 34px; }
       .benefit { padding: 10px 13px; }
@@ -246,14 +259,14 @@
   </style>
 </head>
 <body>
-  <div class="topline">Fresh picks, delivered to your door. <strong>Free delivery on your first order over $35</strong></div>
+  <div class="topline">Fresh picks, delivered to your door. <strong>Shop for ₹199 and get one item worth ₹50 or more free</strong></div>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="#" aria-label="Sprout Market home">
-        <span class="brand-mark" aria-hidden="true">✳</span>
-        <span class="brand-name">sprout<span>.</span></span>
+      <a class="brand" href="#" aria-label="SAO Grocery home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-name">SAO <span>Grocery</span></span>
       </a>
-      <div class="location"><span>Delivering to</span><strong>📍 Your neighborhood</strong></div>
+      <div class="location"><span>Delivering in</span><strong>India</strong></div>
       <label class="search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <input id="search-input" type="search" placeholder="Search fresh groceries..." aria-label="Search groceries">
@@ -269,22 +282,27 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow">A little fresher, every day</p>
-        <h1 id="hero-title">Good food.<br>Good mood.</h1>
-        <p>Farm-fresh favorites and everyday essentials, brought right to your door.</p>
-        <a class="primary-link" href="#shop">Shop the market <span aria-hidden="true">→</span></a>
+        <h1 id="hero-title">Fresh finds.<br>Fair prices.</h1>
+        <p>Your everyday groceries, snacks and kitchen essentials at prices you'll love.</p>
+        <a class="primary-link" href="#shop">Shop groceries <span aria-hidden="true">→</span></a>
       </div>
-      <div class="hero-art" aria-hidden="true">🥬<span>🍊</span><span>🥑</span><span>🍃</span></div>
+      <div class="hero-art"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Fresh vegetables at a grocery market"></div>
     </section>
 
     <section class="benefits" aria-label="Store benefits">
-      <div class="benefit"><span class="benefit-icon" aria-hidden="true">🚚</span><div><strong>Same-day delivery</strong><span>At a time that works for you</span></div></div>
-      <div class="benefit"><span class="benefit-icon" aria-hidden="true">🌱</span><div><strong>Picked with care</strong><span>Fresh from farms we trust</span></div></div>
-      <div class="benefit"><span class="benefit-icon" aria-hidden="true">💚</span><div><strong>Good food, fair prices</strong><span>Quality you can feel good about</span></div></div>
+      <div class="benefit"><span class="benefit-icon" aria-hidden="true">01</span><div><strong>Fresh everyday picks</strong><span>Quality groceries for your home</span></div></div>
+      <div class="benefit"><span class="benefit-icon" aria-hidden="true">02</span><div><strong>Small savings, every shop</strong><span>1–5% off every listed product</span></div></div>
+      <div class="benefit"><span class="benefit-icon" aria-hidden="true">03</span><div><strong>Free gift at ₹199</strong><span>Get one qualifying item on us</span></div></div>
     </section>
+
+    <aside class="offer-banner" aria-label="Free product offer">
+      <span class="offer-symbol" aria-hidden="true">₹</span>
+      <div><strong>Shop for ₹199, get one item worth ₹50 or more free</strong><p>Add qualifying products to your basket. The lowest-priced eligible item is automatically free once your discounted subtotal reaches ₹199.</p></div>
+    </aside>
 
     <section id="shop" aria-labelledby="shop-title">
       <div class="section-heading">
-        <div><h2 id="shop-title">Fresh for you</h2><p>Everyday favorites, picked just right.</p></div>
+        <div><h2 id="shop-title">Shop SAO Grocery</h2><p>Fresh picks, daily staples, snacks and more—with 1–5% off.</p></div>
       </div>
       <div class="categories" id="categories" aria-label="Filter products by category"></div>
       <div class="product-grid" id="product-grid" aria-live="polite"></div>
@@ -292,7 +310,7 @@
   </main>
 
   <footer>
-    <div class="wrap footer-row"><span><strong>sprout.</strong> Good food, made easy.</span><span>Freshness you can count on · © <span id="year"></span> Sprout Market</span></div>
+    <div class="wrap footer-row"><span><strong>SAO Grocery</strong> · Good food, fair prices.</span><span>Freshness you can count on · © <span id="year"></span> SAO Grocery</span></div>
   </footer>
 
   <div class="overlay" id="cart-overlay" aria-hidden="true">
@@ -300,9 +318,11 @@
       <div class="cart-head"><h2 id="cart-title">Your basket</h2><button class="close-cart" id="close-cart" type="button" aria-label="Close basket">×</button></div>
       <div class="cart-items" id="cart-items"></div>
       <div class="cart-summary">
-        <div class="subtotal"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+        <div class="cart-offer" id="cart-offer"></div>
+        <div class="free-gift" id="free-gift" hidden></div>
+        <div class="subtotal"><span>Total</span><span id="subtotal">₹0</span></div>
         <button class="checkout" id="checkout" type="button" disabled>Continue to checkout</button>
-        <p class="delivery-note">Delivery and taxes calculated at checkout.</p>
+        <p class="delivery-note">Checkout is a demo. No payment is collected.</p>
       </div>
     </aside>
   </div>
@@ -310,19 +330,41 @@
 
   <script>
     const products = [
-      { id: 1, name: "Organic strawberries", category: "Produce", size: "1 lb · locally grown", price: 5.49, oldPrice: 6.49, emoji: "🍓", color: "#fff0ed", badge: "Farm fresh" },
-      { id: 2, name: "Ripe avocados", category: "Produce", size: "2 count · ready to eat", price: 3.99, emoji: "🥑", color: "#eef4df", badge: "Popular" },
-      { id: 3, name: "Baby spinach", category: "Produce", size: "5 oz · organic", price: 3.49, emoji: "🥬", color: "#edf5e6", badge: "Organic" },
-      { id: 4, name: "Sweet oranges", category: "Produce", size: "4 count · sunny & sweet", price: 4.29, emoji: "🍊", color: "#fff2df" },
-      { id: 5, name: "Country sourdough", category: "Bakery", size: "Fresh baked · 20 oz", price: 6.25, emoji: "🍞", color: "#f7eddf", badge: "Baked today" },
-      { id: 6, name: "Creamy oat milk", category: "Dairy & eggs", size: "32 fl oz · original", price: 4.19, emoji: "🥛", color: "#edf3eb" },
-      { id: 7, name: "Free-range eggs", category: "Dairy & eggs", size: "Dozen · large brown", price: 5.79, emoji: "🥚", color: "#f5f0e5" },
-      { id: 8, name: "Wildflower honey", category: "Pantry", size: "12 oz · raw & local", price: 8.49, emoji: "🍯", color: "#fff4d8" },
-      { id: 9, name: "Blueberry yogurt", category: "Dairy & eggs", size: "4 pack · whole milk", price: 5.25, emoji: "🫐", color: "#eff0fa" },
-      { id: 10, name: "Golden bananas", category: "Produce", size: "1 bunch · 5–7 count", price: 2.49, emoji: "🍌", color: "#fff7d9" },
-      { id: 11, name: "Penne rigate", category: "Pantry", size: "16 oz · bronze cut", price: 3.29, emoji: "🍝", color: "#f9eee2" },
-      { id: 12, name: "Sweet bell peppers", category: "Produce", size: "3 count · mixed colors", price: 4.99, emoji: "🫑", color: "#f0f3e5" }
-    ];
+      { id: 1, name: "Fresh strawberries", category: "Produce", size: "250 g · sweet & juicy", mrp: 149, discount: 5, image: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=700&q=80", badge: "Fresh pick" },
+      { id: 2, name: "Ripe avocados", category: "Produce", size: "2 count · ready to eat", mrp: 129, discount: 3, image: "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=700&q=80", badge: "Popular" },
+      { id: 3, name: "Baby spinach", category: "Produce", size: "200 g · washed greens", mrp: 49, discount: 4, image: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=700&q=80" },
+      { id: 4, name: "Sweet oranges", category: "Produce", size: "4 count · juicy", mrp: 99, discount: 2, image: "https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=700&q=80" },
+      { id: 5, name: "Whole wheat bread", category: "Bakery", size: "400 g · freshly baked", mrp: 65, discount: 3, image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80", badge: "Baked fresh" },
+      { id: 6, name: "Oat milk", category: "Dairy & eggs", size: "1 L · original", mrp: 199, discount: 2, image: "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=700&q=80" },
+      { id: 7, name: "Farm fresh eggs", category: "Dairy & eggs", size: "6 count · grade A", mrp: 59, discount: 1, image: "https://images.unsplash.com/photo-1518569656558-1f25e69d93d7?auto=format&fit=crop&w=700&q=80" },
+      { id: 8, name: "Raw forest honey", category: "Pantry", size: "250 g · natural", mrp: 189, discount: 4, image: "https://images.unsplash.com/photo-1587049352851-8c4e89133924?auto=format&fit=crop&w=700&q=80" },
+      { id: 9, name: "Blueberry yogurt", category: "Dairy & eggs", size: "400 g · creamy", mrp: 89, discount: 3, image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80" },
+      { id: 10, name: "Banana bunch", category: "Produce", size: "6 count · naturally sweet", mrp: 49, discount: 2, image: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=700&q=80" },
+      { id: 11, name: "Penne pasta", category: "Pantry", size: "500 g · durum wheat", mrp: 99, discount: 5, image: "https://images.unsplash.com/photo-1551462147-ff29053bfc14?auto=format&fit=crop&w=700&q=80" },
+      { id: 12, name: "Mixed bell peppers", category: "Produce", size: "3 count · colorful", mrp: 119, discount: 3, image: "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=700&q=80" },
+      { id: 13, name: "Masala potato chips", category: "Snacks", size: "150 g · spicy crunch", mrp: 40, discount: 5, image: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=700&q=80", badge: "Snack time" },
+      { id: 14, name: "Roasted chana", category: "Snacks", size: "200 g · crunchy & tasty", mrp: 65, discount: 3, image: "https://images.unsplash.com/photo-1599599810694-b5ac4ddf6f9c?auto=format&fit=crop&w=700&q=80" },
+      { id: 15, name: "Masoor dal", category: "Pulses & dals", size: "500 g · red lentils", mrp: 89, discount: 2, image: "https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=700&q=80" },
+      { id: 16, name: "Toor dal", category: "Pulses & dals", size: "500 g · split pigeon peas", mrp: 115, discount: 4, image: "https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=700&q=80" },
+      { id: 17, name: "Moong dal", category: "Pulses & dals", size: "500 g · yellow lentils", mrp: 109, discount: 3, image: "https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=700&q=80" },
+      { id: 18, name: "Basmati rice", category: "Pantry", size: "1 kg · long grain", mrp: 149, discount: 2, image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=700&q=80" },
+      { id: 19, name: "Turmeric powder", category: "Spices", size: "100 g · ground haldi", mrp: 55, discount: 5, image: "https://images.unsplash.com/photo-1615485500704-8e990f9900f1?auto=format&fit=crop&w=700&q=80" },
+      { id: 20, name: "Garam masala", category: "Spices", size: "100 g · aromatic blend", mrp: 79, discount: 3, image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=700&q=80" },
+      { id: 21, name: "Red chilli powder", category: "Spices", size: "100 g · medium hot", mrp: 65, discount: 2, image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=700&q=80" },
+      { id: 22, name: "Jeera cumin seeds", category: "Spices", size: "100 g · whole seeds", mrp: 49, discount: 1, image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=700&q=80" },
+      { id: 23, name: "Butter cookies", category: "Snacks", size: "200 g · crisp & buttery", mrp: 45, discount: 4, image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=80" },
+      { id: 24, name: "Assam tea", category: "Pantry", size: "250 g · strong & aromatic", mrp: 159, discount: 3, image: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=700&q=80" }
+    ].map(product => ({
+      ...product,
+      price: Math.round(product.mrp * (100 - product.discount)) / 100
+    }));
+
+    const currency = new Intl.NumberFormat("en-IN", {
+      style: "currency", currency: "INR", maximumFractionDigits: 2
+    });
+    const formatPrice = amount => currency.format(amount);
+    const offerThreshold = 199;
+    const freeItemMinimum = 50;
 
     const categories = ["All groceries", ...new Set(products.map(product => product.category))];
     const cart = new Map();
@@ -354,16 +396,17 @@
 
       grid.innerHTML = visible.map(product => `
         <article class="product">
-          <div class="product-visual" style="background:${product.color}">
+          <div class="product-visual">
             ${product.badge ? `<span class="badge">${product.badge}</span>` : ""}
-            <span class="emoji" aria-hidden="true">${product.emoji}</span>
+            <span class="discount-badge">${product.discount}% OFF</span>
+            <img class="product-photo" src="${product.image}" alt="${product.name}" loading="lazy" decoding="async">
           </div>
           <div class="product-info">
             <div class="product-category">${product.category}</div>
             <div class="product-name">${product.name}</div>
             <div class="product-size">${product.size}</div>
             <div class="product-bottom">
-              <span class="price">$${product.price.toFixed(2)}${product.oldPrice ? `<del>$${product.oldPrice.toFixed(2)}</del>` : ""}</span>
+              <span class="price">${formatPrice(product.price)}<del>MRP ${formatPrice(product.mrp)}</del><span class="discount-label">You save ${formatPrice(product.mrp - product.price)}</span></span>
               <button class="add-button" type="button" data-add="${product.id}" aria-label="Add ${product.name} to basket">+</button>
             </div>
           </div>
@@ -374,9 +417,28 @@
       const entries = [...cart.entries()];
       const count = entries.reduce((sum, [, quantity]) => sum + quantity, 0);
       const subtotal = entries.reduce((sum, [id, quantity]) => sum + products.find(product => product.id === id).price * quantity, 0);
+      const qualifyingItem = entries
+        .map(([id, quantity]) => ({ product: products.find(product => product.id === id), quantity }))
+        .filter(entry => entry.quantity > 0 && entry.product.price >= freeItemMinimum)
+        .sort((a, b) => a.product.price - b.product.price)[0];
+      const freeGift = subtotal >= offerThreshold ? qualifyingItem : null;
+      const total = subtotal - (freeGift ? freeGift.product.price : 0);
       document.getElementById("cart-count").textContent = count;
-      document.getElementById("subtotal").textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById("subtotal").textContent = formatPrice(total);
       document.getElementById("checkout").disabled = count === 0;
+      const offerMessage = document.getElementById("cart-offer");
+      if (freeGift) {
+        offerMessage.innerHTML = `<strong>Offer unlocked!</strong> You saved ${formatPrice(freeGift.product.price)} on ${freeGift.product.name}.`;
+      } else if (subtotal >= offerThreshold) {
+        offerMessage.innerHTML = `<strong>Almost there!</strong> Add one item worth ${formatPrice(freeItemMinimum)} or more for free.`;
+      } else {
+        offerMessage.innerHTML = `<strong>Free gift offer:</strong> Add ${formatPrice(Math.max(0, offerThreshold - subtotal))} more to reach ₹199.`;
+      }
+      const giftLine = document.getElementById("free-gift");
+      giftLine.hidden = !freeGift;
+      giftLine.innerHTML = freeGift
+        ? `<span>Free gift · ${freeGift.product.name}</span><span>−${formatPrice(freeGift.product.price)}</span>`
+        : "";
 
       const cartItems = document.getElementById("cart-items");
       if (!entries.length) {
@@ -387,17 +449,17 @@
       cartItems.innerHTML = entries.map(([id, quantity]) => {
         const product = products.find(item => item.id === id);
         return `<div class="cart-line">
-          <div class="cart-thumb" style="background:${product.color}" aria-hidden="true">${product.emoji}</div>
+          <div class="cart-thumb"><img src="${product.image}" alt="" loading="lazy" decoding="async"></div>
           <div>
             <div class="cart-product-name">${product.name}</div>
-            <div class="cart-product-price">$${product.price.toFixed(2)} each</div>
+            <div class="cart-product-price">${formatPrice(product.price)} each${freeGift?.product.id === product.id ? " · 1 free" : ""}</div>
             <div class="quantity">
               <button type="button" data-change="${id}" data-delta="-1" aria-label="Remove one ${product.name}">−</button>
               <span>${quantity}</span>
               <button type="button" data-change="${id}" data-delta="1" aria-label="Add one ${product.name}">+</button>
             </div>
           </div>
-          <div class="line-total">$${(product.price * quantity).toFixed(2)}</div>
+          <div class="line-total">${formatPrice(product.price * quantity - (freeGift?.product.id === product.id ? product.price : 0))}</div>
         </div>`;
       }).join("");
     }
@@ -440,8 +502,12 @@
       renderCart();
       showToast(`${products.find(product => product.id === id).name} added to your basket`);
     });
+    grid.addEventListener("error", event => {
+      if (event.target.matches(".product-photo")) event.target.remove();
+    }, true);
 
-    document.getElementById("cart-items").addEventListener("click", event => {
+    const cartItemsElement = document.getElementById("cart-items");
+    cartItemsElement.addEventListener("click", event => {
       const button = event.target.closest("[data-change]");
       if (!button) return;
       const id = Number(button.dataset.change);
@@ -449,6 +515,12 @@
       if (quantity > 0) cart.set(id, quantity);
       else cart.delete(id);
       renderCart();
+    });
+    cartItemsElement.addEventListener("error", event => {
+      if (event.target.matches(".cart-thumb img")) event.target.remove();
+    }, true);
+    document.querySelector(".hero-art img").addEventListener("error", event => {
+      event.target.remove();
     });
 
     document.getElementById("search-input").addEventListener("input", event => {
@@ -464,7 +536,7 @@
       if (event.key === "Escape" && cartOverlay.classList.contains("open")) closeCart();
     });
     document.getElementById("checkout").addEventListener("click", () => {
-      if (cart.size) showToast("Checkout demo — connect a payment service to take orders.");
+      if (cart.size) showToast("Checkout demo — no payment is collected.");
     });
 
     document.getElementById("year").textContent = new Date().getFullYear();
