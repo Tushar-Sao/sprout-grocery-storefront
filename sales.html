@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7ef">
+  <title>Sales dashboard — SAO Grocery</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d2b21;
+      --muted: #758078;
+      --green: #245c3b;
+      --green-dark: #19482d;
+      --cream: #f5f7ef;
+      --line: #e8ebe3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--cream); color: var(--ink);
+      font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1050px, calc(100% - 36px)); margin: 0 auto; }
+    header { border-bottom: 1px solid var(--line); background: white; }
+    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 800; letter-spacing: -.05em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--green); color: white; }
+    .brand-name span { color: var(--green); }
+    .back-link { padding: 9px 13px; border: 1px solid var(--line); border-radius: 10px; color: var(--green); font-size: 12px; font-weight: 700; }
+    main { padding: 35px 0 62px; }
+    .intro { margin-bottom: 21px; }
+    .eyebrow { margin: 0 0 5px; color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(30px, 5vw, 42px); line-height: 1.08; letter-spacing: -.06em; }
+    .intro p:last-child { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .sample-tag { display: inline-block; margin-top: 12px; padding: 6px 9px; border-radius: 20px; background: #fff3d9; color: #7a5716; font-size: 10px; font-weight: 800; }
+    .dashboard { padding: 21px; border: 1px solid var(--line); border-radius: 18px; background: white; }
+    .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-bottom: 20px; }
+    .stat { padding: 14px; border-radius: 12px; background: #f7f9f4; }
+    .stat span { display: block; color: var(--muted); font-size: 11px; }
+    .stat strong { display: block; margin-top: 4px; font-size: clamp(16px, 2.8vw, 22px); letter-spacing: -.04em; }
+    .chart {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 13px;
+      align-items: end; min-height: 300px; padding: 17px 12px 0; border-radius: 12px;
+      background: repeating-linear-gradient(to bottom, transparent 0, transparent 59px, #edf0e9 60px);
+      border-bottom: 1px solid var(--line);
+    }
+    .month { display: flex; min-width: 0; height: 277px; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; }
+    .amount { color: #657369; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .bar-track { width: min(100%, 66px); height: 215px; display: flex; align-items: flex-end; }
+    .bar { width: 100%; height: var(--bar-height); min-height: 8px; border-radius: 9px 9px 2px 2px; background: #b7cf9f; }
+    .month.latest .bar { background: var(--green); }
+    .month-label { padding-bottom: 9px; color: #647067; font-size: 11px; font-weight: 700; }
+    .note { margin: 16px 2px 0; color: var(--muted); font-size: 11px; }
+    footer { padding: 19px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 28px); }
+      .nav { min-height: 62px; }
+      main { padding-top: 24px; }
+      .dashboard { padding: 13px 10px; }
+      .summary { gap: 7px; margin-bottom: 16px; }
+      .stat { padding: 10px 8px; }
+      .stat span { font-size: 9px; }
+      .chart { gap: 5px; min-height: 235px; padding: 12px 3px 0; }
+      .month { height: 216px; gap: 5px; }
+      .amount { font-size: 8px; }
+      .bar-track { height: 165px; }
+      .month-label { font-size: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="SAO Grocery home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-name">SAO <span>Grocery</span></span>
+      </a>
+      <a class="back-link" href="index.html">← Back to store</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Store overview</p>
+      <h1>Monthly sales comparison</h1>
+      <p>Compare monthly sales totals across the last six months.</p>
+      <span class="sample-tag">SAMPLE DATA · NOT CONNECTED TO REAL ORDERS</span>
+    </div>
+    <section class="dashboard" aria-label="Sample monthly sales dashboard">
+      <div class="summary" id="summary" aria-live="polite"></div>
+      <div class="chart" id="chart" role="img" aria-label="Sample monthly sales bar chart"></div>
+      <p class="note">These example figures are illustrative only. Connect an order and sales system to display actual store revenue.</p>
+    </section>
+  </main>
+  <footer><div class="wrap">SAO Grocery · Sample sales dashboard</div></footer>
+  <script>
+    const monthlySales = [
+      { month: "Jul", year: "2026", amount: 124000 },
+      { month: "Aug", year: "2026", amount: 147000 },
+      { month: "Sep", year: "2026", amount: 138000 },
+      { month: "Oct", year: "2026", amount: 172000 },
+      { month: "Nov", year: "2026", amount: 195000 },
+      { month: "Dec", year: "2026", amount: 224000 }
+    ];
+    const formatPrice = amount => new Intl.NumberFormat("en-IN", {
+      style: "currency", currency: "INR", maximumFractionDigits: 0
+    }).format(amount);
+    const latest = monthlySales[monthlySales.length - 1];
+    const previous = monthlySales[monthlySales.length - 2];
+    const peak = monthlySales.reduce((highest, month) => month.amount > highest.amount ? month : highest);
+    const change = ((latest.amount - previous.amount) / previous.amount) * 100;
+    document.getElementById("summary").innerHTML = `
+      <div class="stat"><span>Latest month · ${latest.month} ${latest.year}</span><strong>${formatPrice(latest.amount)}</strong></div>
+      <div class="stat"><span>Change from previous month</span><strong>+${change.toFixed(1)}%</strong></div>
+      <div class="stat"><span>Highest sample month · ${peak.month}</span><strong>${formatPrice(peak.amount)}</strong></div>`;
+    const maxAmount = Math.max(...monthlySales.map(month => month.amount));
+    document.getElementById("chart").innerHTML = monthlySales.map((month, index) => {
+      const height = Math.round((month.amount / maxAmount) * 100);
+      const isLatest = index === monthlySales.length - 1;
+      return `<div class="month${isLatest ? " latest" : ""}" title="${month.month} ${month.year}: ${formatPrice(month.amount)}">
+        <span class="amount">${formatPrice(month.amount)}</span>
+        <div class="bar-track"><div class="bar" style="--bar-height:${height}%" aria-hidden="true"></div></div>
+        <span class="month-label">${month.month} '${month.year.slice(-2)}</span>
+      </div>`;
+    }).join("");
+  </script>
+</body>
+</html>

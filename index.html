@@ -78,6 +78,36 @@
       display: grid; place-items: center; background: var(--lime); color: var(--green-dark);
       font-size: 11px; font-weight: 800;
     }
+    .nav-tool {
+      width: 42px; height: 42px; flex: 0 0 auto; display: grid; place-items: center;
+      border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--green);
+    }
+    .nav-tool:hover { border-color: #b8cdb5; background: #f5f8f1; }
+    .nav-tool svg { width: 19px; height: 19px; }
+
+    .account-overlay {
+      position: fixed; z-index: 9; inset: 0; display: none; align-items: center;
+      justify-content: center; padding: 18px; background: rgb(18 31 22 / 48%);
+    }
+    .account-overlay.open { display: flex; }
+    .account-dialog {
+      width: min(420px, 100%); max-height: min(90vh, 700px); overflow: auto;
+      padding: 23px; border-radius: 18px; background: white; box-shadow: var(--shadow);
+    }
+    .account-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .account-head h2 { margin: 0; font-size: 22px; letter-spacing: -.04em; }
+    .account-head p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .account-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 18px 0 14px; padding: 4px; border-radius: 11px; background: #f3f5ef; }
+    .account-tab { border: 0; border-radius: 8px; padding: 9px; background: transparent; color: #657067; font-size: 12px; font-weight: 700; }
+    .account-tab.active { background: white; color: var(--green); box-shadow: 0 1px 5px rgb(34 54 37 / 10%); }
+    .account-demo-note { margin: 0 0 15px; padding: 10px 11px; border-radius: 10px; background: #fff5df; color: #725725; font-size: 11px; }
+    .account-form { display: grid; gap: 11px; }
+    .account-form[hidden] { display: none; }
+    .account-form label { display: grid; gap: 5px; color: #526057; font-size: 11px; font-weight: 700; }
+    .account-form input { width: 100%; height: 42px; border: 1px solid var(--line); border-radius: 9px; padding: 0 11px; outline: none; }
+    .account-form input:focus { border-color: #9ab79e; box-shadow: 0 0 0 3px rgb(36 92 59 / 9%); }
+    .account-action { border: 0; border-radius: 10px; padding: 12px; background: #dce5d8; color: #4b5a4e; font-weight: 750; cursor: not-allowed; }
+    .account-close { width: 32px; height: 32px; flex: 0 0 auto; border: 0; border-radius: 9px; background: #f2f4ee; color: var(--ink); font-size: 20px; }
 
     main { padding: 28px 0 68px; }
     .hero {
@@ -129,28 +159,6 @@
     }
     .offer-banner strong { display: block; font-size: 14px; }
     .offer-banner p { margin: 2px 0 0; color: #647261; font-size: 12px; }
-
-    .sales-section { margin: 0 0 44px; padding: 23px; border: 1px solid var(--line); border-radius: 18px; background: white; }
-    .sales-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-    .sales-heading h2 { margin: 0; font-size: 23px; letter-spacing: -.045em; }
-    .sales-heading p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
-    .sample-tag { flex: 0 0 auto; padding: 6px 9px; border-radius: 20px; background: #fff3d9; color: #7a5716; font-size: 10px; font-weight: 800; }
-    .sales-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin: 20px 0; }
-    .sales-stat { padding: 12px 14px; border-radius: 12px; background: #f7f9f4; }
-    .sales-stat span { display: block; color: var(--muted); font-size: 10px; }
-    .sales-stat strong { display: block; margin-top: 3px; font-size: 18px; letter-spacing: -.03em; }
-    .sales-chart {
-      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px;
-      align-items: end; min-height: 225px; padding: 14px 8px 0;
-      border-bottom: 1px solid var(--line);
-      background: repeating-linear-gradient(to bottom, transparent 0, transparent 51px, #edf0e9 52px);
-    }
-    .sales-month { display: flex; min-width: 0; height: 208px; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; }
-    .sales-value { color: #657369; font-size: 10px; font-weight: 700; white-space: nowrap; }
-    .sales-bar-track { width: min(100%, 48px); height: 166px; display: flex; align-items: flex-end; }
-    .sales-bar { width: 100%; height: var(--bar-height); min-height: 8px; border-radius: 8px 8px 2px 2px; background: #b7cf9f; transition: height .25s ease; }
-    .sales-month.latest .sales-bar { background: var(--green); }
-    .sales-month-label { padding-bottom: 8px; color: #647067; font-size: 10px; font-weight: 700; }
 
     .section-heading {
       display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 17px;
@@ -272,19 +280,6 @@
       .hero::after { width: 260px; height: 260px; top: 100px; right: -70px; }
       .benefits { grid-template-columns: 1fr; gap: 8px; margin: 14px 0 34px; }
       .benefit { padding: 10px 13px; }
-      .sales-section { margin-bottom: 34px; padding: 16px 12px; }
-      .sales-heading h2 { font-size: 20px; }
-      .sales-heading p { max-width: 240px; font-size: 11px; }
-      .sample-tag { padding: 5px 7px; font-size: 9px; }
-      .sales-summary { gap: 7px; margin: 15px 0; }
-      .sales-stat { padding: 10px 8px; }
-      .sales-stat span { font-size: 9px; }
-      .sales-stat strong { font-size: 14px; }
-      .sales-chart { gap: 5px; min-height: 190px; padding: 12px 2px 0; }
-      .sales-month { height: 176px; gap: 5px; }
-      .sales-value { font-size: 8px; }
-      .sales-bar-track { height: 138px; }
-      .sales-month-label { font-size: 9px; }
       .section-heading h2 { font-size: 23px; }
       .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .product { padding: 8px; }
@@ -314,6 +309,12 @@
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.3" fill="currentColor"/><circle cx="18" cy="20" r="1.3" fill="currentColor"/></svg>
         <span>Basket</span><span class="cart-count" id="cart-count">0</span>
       </button>
+      <a class="nav-tool" href="sales.html" aria-label="Open sales dashboard" title="Sales dashboard">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5m0 14h16M8 16v-4m4 4V8m4 8v-6m4 6V4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="nav-tool" id="open-account" type="button" aria-label="Account options" title="Account options">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c.5-3.1 3.2-5 7-5s6.5 1.9 7 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
     </div>
   </header>
 
@@ -338,15 +339,6 @@
       <span class="offer-symbol" aria-hidden="true">₹</span>
       <div><strong>Shop for ₹199, get one item worth ₹50 or more free</strong><p>Add qualifying products to your basket. The lowest-priced eligible item is automatically free once your discounted subtotal reaches ₹199.</p></div>
     </aside>
-
-    <section class="sales-section" aria-labelledby="sales-title">
-      <div class="sales-heading">
-        <div><h2 id="sales-title">Monthly sales comparison</h2><p>See how monthly store sales compare over the last six months.</p></div>
-        <span class="sample-tag">SAMPLE DATA</span>
-      </div>
-      <div class="sales-summary" id="sales-summary" aria-live="polite"></div>
-      <div class="sales-chart" id="sales-chart" role="img" aria-label="Sample monthly sales bar chart"></div>
-    </section>
 
     <section id="shop" aria-labelledby="shop-title">
       <div class="section-heading">
@@ -388,6 +380,30 @@
         <p class="delivery-note">Checkout is a demo. No payment is collected.</p>
       </div>
     </aside>
+  </div>
+  <div class="account-overlay" id="account-overlay" aria-hidden="true">
+    <section class="account-dialog" role="dialog" aria-modal="true" aria-labelledby="account-title">
+      <div class="account-head">
+        <div><h2 id="account-title">Your account</h2><p>Account access is a visual demo only.</p></div>
+        <button class="account-close" id="close-account" type="button" aria-label="Close account dialog">×</button>
+      </div>
+      <div class="account-tabs" role="tablist" aria-label="Account options">
+        <button class="account-tab active" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="login-form">Log in</button>
+        <button class="account-tab" id="register-tab" type="button" role="tab" aria-selected="false" aria-controls="register-form">Create account</button>
+      </div>
+      <p class="account-demo-note">Demo only: login and account creation are not connected. Do not enter a real password or personal information.</p>
+      <form class="account-form" id="login-form" autocomplete="off">
+        <label>Email address<input type="email" placeholder="name@example.com" autocomplete="off"></label>
+        <label>Password<input type="password" placeholder="Enter a demo password" autocomplete="new-password"></label>
+        <button class="account-action" type="button" disabled>Log in unavailable in demo</button>
+      </form>
+      <form class="account-form" id="register-form" autocomplete="off" hidden>
+        <label>Username<input type="text" placeholder="Choose a username" autocomplete="off"></label>
+        <label>Gmail address<input type="email" placeholder="name@gmail.com" autocomplete="off"></label>
+        <label>Password<input type="password" placeholder="Choose a demo password" autocomplete="new-password"></label>
+        <button class="account-action" type="button" disabled>Account creation unavailable in demo</button>
+      </form>
+    </section>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -435,15 +451,6 @@
     const formatPrice = amount => currency.format(amount);
     const offerThreshold = 199;
     const freeItemMinimum = 50;
-    const monthlySales = [
-      { month: "Jul", year: "2026", amount: 124000 },
-      { month: "Aug", year: "2026", amount: 147000 },
-      { month: "Sep", year: "2026", amount: 138000 },
-      { month: "Oct", year: "2026", amount: 172000 },
-      { month: "Nov", year: "2026", amount: 195000 },
-      { month: "Dec", year: "2026", amount: 224000 }
-    ];
-
     const categories = ["All groceries", ...new Set(products.map(product => product.category))];
     const cart = new Map();
     let activeCategory = "All groceries";
@@ -489,28 +496,6 @@
             </div>
           </div>
         </article>`).join("");
-    }
-
-    function renderSalesChart() {
-        const latest = monthlySales[monthlySales.length - 1];
-        const previous = monthlySales[monthlySales.length - 2];
-        const peak = monthlySales.reduce((highest, month) => month.amount > highest.amount ? month : highest);
-        const change = ((latest.amount - previous.amount) / previous.amount) * 100;
-        document.getElementById("sales-summary").innerHTML = `
-          <div class="sales-stat"><span>Latest month · ${latest.month} ${latest.year}</span><strong>${formatPrice(latest.amount)}</strong></div>
-          <div class="sales-stat"><span>Change from previous month</span><strong>+${change.toFixed(1)}%</strong></div>
-          <div class="sales-stat"><span>Highest sample month · ${peak.month}</span><strong>${formatPrice(peak.amount)}</strong></div>`;
-
-        const maxAmount = Math.max(...monthlySales.map(month => month.amount));
-        document.getElementById("sales-chart").innerHTML = monthlySales.map((month, index) => {
-          const height = Math.round((month.amount / maxAmount) * 100);
-          const isLatest = index === monthlySales.length - 1;
-          return `<div class="sales-month${isLatest ? " latest" : ""}" title="${month.month} ${month.year}: ${formatPrice(month.amount)}">
-            <span class="sales-value">${formatPrice(month.amount)}</span>
-            <div class="sales-bar-track"><div class="sales-bar" style="--bar-height:${height}%" aria-hidden="true"></div></div>
-            <span class="sales-month-label">${month.month} '${month.year.slice(-2)}</span>
-          </div>`;
-        }).join("");
     }
 
     function renderCart() {
@@ -639,10 +624,48 @@
       if (cart.size) showToast("Checkout demo — no payment is collected.");
     });
 
+    const accountOverlay = document.getElementById("account-overlay");
+    const loginTab = document.getElementById("login-tab");
+    const registerTab = document.getElementById("register-tab");
+    function showAccountForm(form) {
+      const registering = form === "register";
+      document.getElementById("login-form").hidden = registering;
+      document.getElementById("register-form").hidden = !registering;
+      loginTab.classList.toggle("active", !registering);
+      registerTab.classList.toggle("active", registering);
+      loginTab.setAttribute("aria-selected", String(!registering));
+      registerTab.setAttribute("aria-selected", String(registering));
+    }
+    function closeAccount() {
+      accountOverlay.classList.remove("open");
+      accountOverlay.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      document.getElementById("login-form").reset();
+      document.getElementById("register-form").reset();
+      document.getElementById("open-account").focus();
+    }
+    document.getElementById("open-account").addEventListener("click", () => {
+      accountOverlay.classList.add("open");
+      accountOverlay.setAttribute("aria-hidden", "false");
+      document.getElementById("close-account").focus();
+      document.body.style.overflow = "hidden";
+    });
+    document.getElementById("close-account").addEventListener("click", closeAccount);
+    loginTab.addEventListener("click", () => showAccountForm("login"));
+    registerTab.addEventListener("click", () => showAccountForm("register"));
+    document.querySelectorAll(".account-form").forEach(form => {
+      form.addEventListener("submit", event => event.preventDefault());
+    });
+    accountOverlay.addEventListener("click", event => {
+      if (event.target === accountOverlay) closeAccount();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && accountOverlay.classList.contains("open")) closeAccount();
+    });
+
     document.getElementById("year").textContent = new Date().getFullYear();
     renderCategories();
     renderProducts();
-    renderSalesChart();
     renderCart();
   </script>
 </body>
